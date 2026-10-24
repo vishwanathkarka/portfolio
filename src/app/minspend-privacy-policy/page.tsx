@@ -6,11 +6,11 @@ import PageNavigation from '@/components/Navigation'
 export const metadata: Metadata = {
   title: 'Privacy Policy — Minspend: Expense & Budget Tracker',
   description:
-    'Privacy Policy for Minspend, an expense and budget tracking app for Android. Your data stays on your device — nothing is collected, sold, or shared.',
+    'Privacy Policy for Minspend, an expense and budget tracking app for Android that reads bank SMS on your device. Your transactions never leave your phone.',
   alternates: { canonical: '/minspend-privacy-policy' },
 }
 
-const EFFECTIVE_DATE = 'July 23, 2026'
+const EFFECTIVE_DATE = 'October 24, 2026'
 const CONTACT_EMAIL = 'hello@vishwanathkarka.com'
 
 const linkClass =
@@ -54,104 +54,126 @@ export default function MinspendPrivacyPolicyPage() {
 
           <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-5 py-4 mb-4">
             <p className="text-neutral-100 font-medium leading-relaxed">
-              In short: your data stays on your device. We do not collect, sell, or share any of it.
+              In short: your transactions, amounts and messages stay on your device. We never sell or share them. The
+              only data that leaves your phone is anonymous usage statistics and crash reports, which help us fix and
+              improve the app.
             </p>
           </div>
 
-          <Section title="Data we collect">
-            <p>
-              <Strong>None.</Strong> The app has no user accounts, no analytics, no advertising, and no crash-reporting
-              SDKs. We (the developer) operate no servers and receive no data from your device.
-            </p>
-          </Section>
-
           <Section title="Data stored on your device">
             <p>
-              Expenses you record — amount, date, category, type, notes, payment app, and optional merchant/transaction
-              details — are stored in a local database on your device only. Uninstalling the app deletes this data.
+              Everything you track — transactions (amount, date, payee, category, account, payment method, notes),
+              budgets, bill reminders and categories — is stored in a local database on your device only. There are no
+              user accounts, and we (the developer) operate no servers that receive this data. Uninstalling the app
+              deletes it.
             </p>
             <p>
-              The app participates in Android&apos;s standard backup system, so your expense data may be included in
-              your device&apos;s encrypted Google backup, under your own Google account and Google&apos;s backup terms.
+              The app participates in Android&apos;s standard backup system, so this data may be included in your
+              device&apos;s encrypted Google backup, under your own Google account and Google&apos;s backup terms.
             </p>
           </Section>
 
-          <Section title="Accessibility service (optional)">
+          <Section title="SMS messages">
             <p>
-              The app offers a floating &ldquo;quick add&rdquo; bubble that appears when you open a payment app you
-              have chosen to enable. To do this, the app uses an Android accessibility service that:
+              Minspend&apos;s core feature is recording your spending and income automatically from the transaction
+              messages your bank sends. With your permission, the app uses:
             </p>
             <ul className="list-disc pl-5 space-y-3 marker:text-neutral-600">
               <li>
-                Detects when one of your <Strong>enabled payment apps</Strong> comes to the foreground, so the bubble
-                can be shown or hidden. Only the app&apos;s package name is checked for this.
+                <Strong>Read SMS</Strong> — to read existing bank messages so past transactions can be recorded when
+                you grant access.
               </li>
               <li>
-                Only if you separately turn on the opt-in <Strong>&ldquo;auto-read amount&rdquo;</Strong> setting,
-                reads the payment amount shown on screen <Strong>in enabled payment apps only</Strong>, to pre-fill the
-                expense entry form. The amount is held in memory, used once to pre-fill the form, and is{' '}
-                <Strong>never stored or transmitted anywhere</Strong> unless you save the expense yourself.
+                <Strong>Receive SMS</Strong> — to record a new transaction as soon as your bank&apos;s message arrives.
               </li>
             </ul>
             <p>
-              The accessibility service does not read your screen in any other app, does not log screen content, and
-              sends nothing off your device. It is entirely optional — the app works without it.
+              Only messages from banks, card issuers, UPI and wallet apps, and billers are processed. They are read{' '}
+              <Strong>on your device</Strong> to extract the amount, payee, account (last four digits), date and, for
+              bills, the due date. The text of a matched message is kept with its transaction on your device so you
+              can check what it was read from. One-time passwords, promotional and personal messages are ignored.
+            </p>
+            <p>
+              <Strong>SMS content is never uploaded, shared or sent off your device.</Strong> The app never sends or
+              deletes messages. You can turn SMS access off at any time in Android settings; the app keeps working
+              and you can add transactions by hand.
             </p>
           </Section>
 
-          <Section title="Google Sheets sync (optional)">
+          <Section title="Analytics and crash reports">
             <p>
-              You can optionally sync your expenses to <Strong>your own Google Sheet</Strong> by pasting a Google Apps
-              Script URL that you create in your own Google account. When enabled, your expense records are sent
-              directly from your device to that script URL over HTTPS.
+              The app uses Google <Strong>Firebase Analytics</Strong> and <Strong>Firebase Crashlytics</Strong> to
+              understand which features are used and to fix crashes. These services receive:
             </p>
+            <ul className="list-disc pl-5 space-y-3 marker:text-neutral-600">
+              <li>The names of screens you open and the kinds of actions you take (for example &ldquo;a budget was set&rdquo; or &ldquo;a PDF was exported&rdquo;).</li>
+              <li>Whether SMS access is granted and whether a budget is set.</li>
+              <li>Crash reports and basic technical details: device model, Android version, app version.</li>
+              <li>A random app instance identifier, which resets if you clear the app&apos;s data or reinstall it.</li>
+            </ul>
             <p>
-              This connection is between your device and your own Google account — we are not involved and cannot
-              access the spreadsheet or the data. Google&apos;s handling of that data is governed by{' '}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                Google&apos;s Privacy Policy
+              They <Strong>never</Strong> receive your transactions, amounts, payees, categories, account details,
+              notes or SMS content. The app does not use the advertising ID and shows no ads. This data is processed
+              by Google as our service provider under the{' '}
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Firebase privacy terms
               </a>
-              . If you never set up sync, the app makes no network requests with your data.
+              .
+            </p>
+          </Section>
+
+          <Section title="Exports">
+            <p>
+              When you choose to download a report, the app creates a PDF or CSV file on your device and opens
+              Android&apos;s share sheet. Where it goes next is entirely up to you; the app sends it nowhere by itself.
             </p>
           </Section>
 
           <Section title="Permissions the app uses">
             <ul className="list-disc pl-5 space-y-3 marker:text-neutral-600">
               <li>
-                <Strong>Internet</Strong> — used only for the optional Google Sheets sync described above.
+                <Strong>SMS (read and receive)</Strong> — to record transactions from your bank&apos;s messages, as
+                described above.
               </li>
               <li>
-                <Strong>Display over other apps</Strong> — shows the floating quick-add bubble.
+                <Strong>Notifications</Strong> — bill reminders, budget alerts, an optional daily summary, and a note
+                when a transaction is recorded.
               </li>
               <li>
-                <Strong>Notifications / foreground service</Strong> — keeps the bubble service running reliably and
-                shows its status.
+                <Strong>Biometric / device lock</Strong> — to show your amounts only after you unlock them. Your
+                fingerprint never reaches the app; Android only tells it whether unlocking succeeded.
+              </li>
+              <li>
+                <Strong>Internet</Strong> — only for the anonymous analytics and crash reports described above.
+              </li>
+              <li>
+                <Strong>Run at startup</Strong> — so reminders stay scheduled after your phone restarts.
               </li>
             </ul>
           </Section>
 
           <Section title="Data sharing and selling">
             <p>
-              We do not share, sell, rent, or trade any data with third parties. There are no third-party analytics or
-              advertising partners.
+              We do not sell, rent or trade any data. Apart from Google acting as our service provider for analytics
+              and crash reporting, no data is shared with anyone. There are no advertising partners.
             </p>
           </Section>
 
           <Section title="Children's privacy">
-            <p>The app is not directed at children under 13 and collects no personal information from anyone.</p>
+            <p>The app is not directed at children under 13 and does not knowingly collect information from them.</p>
           </Section>
 
           <Section title="Data deletion">
             <p>
-              All data lives on your device. To delete it, clear the app&apos;s storage in Android settings or uninstall
-              the app. If you used Google Sheets sync, you can delete the synced rows from your own spreadsheet at any
-              time.
+              Your transactions live only on your device: clear the app&apos;s storage in Android settings, or uninstall
+              the app, to delete them. Doing either also resets the analytics identifier. To ask us to delete analytics
+              data linked to your device, email us at the address below.
             </p>
           </Section>
 
           <Section title="Changes to this policy">
             <p>
-              If the app&apos;s data practices ever change, this policy will be updated and the effective date revised
+              If the app&apos;s data practices change, this policy will be updated and the effective date revised
               before the change ships.
             </p>
           </Section>
