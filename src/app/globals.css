@@ -1674,3 +1674,68 @@ body:has(.portfolio-page) {
 #story .about-layout { display: block; margin-top: 32px; }
 #story .story-copy { max-width: 46rem; }
 #story .story-copy p + p { margin-top: 16px; }
+
+
+/* ---- Modern refresh: layered cards, soft glow, section highlight, reveal ---- */
+.portfolio-page .portfolio-nav > a { position: relative; }
+.portfolio-page .portfolio-nav > a.is-current { color: var(--portfolio-accent); opacity: 1; }
+.portfolio-page .portfolio-nav > a.is-current::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 2px; background: var(--portfolio-accent);
+}
+@media (max-width: 760px) { .portfolio-page .portfolio-nav > a.is-current::after { display: none; } }
+
+/* Soft accent glow behind the hero */
+.portfolio-page .portfolio-hero { isolation: isolate; }
+.portfolio-page .portfolio-hero::before {
+  content: ''; position: absolute; z-index: -1; top: -8%; right: -12%;
+  width: min(62vw, 760px); aspect-ratio: 1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(96, 211, 148, .17), rgba(96, 211, 148, .05) 55%, transparent 72%);
+  animation: glow-drift 16s ease-in-out infinite alternate;
+}
+@keyframes glow-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-4%, 6%, 0) scale(1.08); } }
+
+/* Layered cards with soft borders */
+.portfolio-page .portfolio-hero .proof-strip { border-top: 0; padding-top: 0; gap: 14px; }
+.portfolio-page .proof-strip li, .portfolio-page .role, .portfolio-page .featured-project {
+  border: 1px solid var(--portfolio-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 18px 50px rgba(0, 0, 0, .22);
+  transition: transform 260ms cubic-bezier(.2, .7, .2, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+.portfolio-page .proof-strip li { padding: 22px 22px 20px; border-radius: 20px; }
+.portfolio-page .role-list { border-top: 0; display: flex; flex-direction: column; gap: 16px; }
+.portfolio-page .role { padding: 30px; border-radius: 24px; border-bottom: 1px solid var(--portfolio-line); }
+.portfolio-page .featured-projects { gap: 28px; }
+.portfolio-page .featured-project { padding: 14px; border-radius: 28px; gap: 4%; }
+.portfolio-page .featured-project-image { border-radius: 18px; }
+.portfolio-page .featured-project-copy { padding: 8px 14px 8px 8px; }
+.portfolio-page .proof-strip li:hover, .portfolio-page .role:hover, .portfolio-page .featured-project:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 211, 148, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 26px 70px rgba(0, 0, 0, .3), 0 0 0 1px rgba(96, 211, 148, .06);
+}
+.portfolio-page .primary-action:hover { box-shadow: 0 12px 34px rgba(96, 211, 148, .28); }
+@media (max-width: 760px) {
+  .portfolio-page .role { padding: 22px; border-radius: 20px; }
+  .portfolio-page .featured-project { padding: 10px; border-radius: 22px; }
+  .portfolio-page .featured-project-copy { padding: 4px 8px 10px; }
+  .portfolio-page .portfolio-hero .proof-strip { grid-template-columns: 1fr; }
+  .portfolio-page .portfolio-hero::before { right: -30%; width: 110vw; }
+}
+
+/* Scroll reveal (classes are added by script only below the fold, so no-JS and crawlers see everything) */
+.portfolio-page .reveal { opacity: 0; transform: translateY(20px); transition: opacity 650ms ease, transform 650ms cubic-bezier(.2, .7, .2, 1); }
+.portfolio-page .reveal.is-in { opacity: 1; transform: none; }
+.portfolio-page.motion-off .reveal { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page .reveal { opacity: 1; transform: none; transition: none; }
+  .portfolio-page .portfolio-hero::before { animation: none; }
+}
+
+/* Quick look on touch screens sits at the top of the image, clear of the floating buttons at the bottom */
+@media (hover: none) {
+  .project-peek { top: 56px; bottom: auto; }
+  .project-peek li:nth-child(n+2) { display: none; }
+}
+.role-top, .project-peek ul { list-style: disc; }
+.role-top li::marker, .project-peek li::marker { color: var(--portfolio-accent); }

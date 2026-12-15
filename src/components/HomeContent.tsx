@@ -132,6 +132,7 @@ export default function HomeContent() {
   const [motionOff, setMotionOff] = useState(false)
   const [stuck, setStuck] = useState(false)
   const [peekId, setPeekId] = useState<string | null>(null)
+  const [current, setCurrent] = useState('')
   const email = 'hello@vishwanathkarka.com'
   const emailSubject = 'Project enquiry'
   const emailBody = 'Hi Vishwanath,\n\nI would like to discuss a project or opportunity with you.\n\n'
@@ -139,11 +140,41 @@ export default function HomeContent() {
 
   // Header stays full at the top, then turns compact and blurred once the page scrolls.
   useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 24)
+    const onScroll = () => {
+      setStuck(window.scrollY > 24)
+      if (window.scrollY < 300) setCurrent('')
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Highlights the header link for the section being read.
+  useEffect(() => {
+    const owner: Record<string, string> = { work: 'work', debug: 'work', story: 'story', experience: 'experience', systems: 'experience', stack: 'experience', about: 'about', contact: 'contact' }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => { if (entry.isIntersecting && window.scrollY >= 300) setCurrent(owner[entry.target.id]) }),
+      { rootMargin: '-35% 0px -55% 0px' },
+    )
+    Object.keys(owner).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
+    return () => io.disconnect()
+  }, [])
+
+  // Gentle scroll reveal for content below the fold. Skipped for reduced motion and Pause animations.
+  useEffect(() => {
+    if (motionOff || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const selector = '.portfolio-section .section-label, .portfolio-section .experience-intro, .projects-heading, .featured-project, .role, .stories, .arch, .stackx, .about-layout, .contact-section > *'
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target) } }),
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
+    )
+    document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+      if (el.classList.contains('reveal') || el.getBoundingClientRect().top <= window.innerHeight) return
+      el.classList.add('reveal')
+      io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [motionOff])
 
   async function copyEmail() {
     try {
@@ -166,11 +197,9 @@ export default function HomeContent() {
         </a>
 
         <nav id="portfolio-navigation" className={menuOpen ? 'portfolio-nav is-open' : 'portfolio-nav'} aria-label="Main navigation">
-          <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
-          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
-          <a href="#story" onClick={() => setMenuOpen(false)}>My story</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          {[['work', 'Work'], ['story', 'My story'], ['experience', 'Experience'], ['about', 'About'], ['contact', 'Contact']].map(([id, label]) => (
+            <a key={id} href={`#${id}`} className={current === id ? 'is-current' : undefined} aria-current={current === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
           <button className="motion-toggle" type="button" aria-pressed={motionOff} onClick={() => setMotionOff(!motionOff)}>
             {motionOff ? 'Play animations' : 'Pause animations'}
           </button>
@@ -200,7 +229,7 @@ export default function HomeContent() {
           </h1>
 
           <p className="hero-context">
-            Software Engineer II at TV2Z in Hyderabad. A full-stack engineer who works across founders, users and data, and picks up whatever the product needs next.
+            Open to full-stack, backend and AI engineer roles in Hyderabad, Bengaluru or remote. Immediate joiner. I work across founders, users and data, and pick up whatever the product needs next.
           </p>
 
           <div className="hero-actions">
