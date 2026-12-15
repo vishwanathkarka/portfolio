@@ -6,6 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollToTop } from "@/components/ui/ScrollAnimations"
 import GradualBlur from "@/components/GradualBlur"
 import JsonLd from "@/components/JsonLd"
+import ViewTracker from "@/components/ViewTracker"
+import AskAboutMe from "@/components/AskAboutMe"
 import { personJsonLd, websiteJsonLd } from "@/lib/jsonld"
 
 const hkGrotesk = localFont({
@@ -94,6 +96,8 @@ export default function RootLayout({
             divCount={5}
           />
           <ScrollToTop />
+          <ViewTracker />
+          <AskAboutMe />
         </ThemeProvider>
       </body>
     </html>
