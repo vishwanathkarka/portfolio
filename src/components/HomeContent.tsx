@@ -42,10 +42,10 @@ const experiences = [
     website: 'https://brochill.com/',
     role: 'Full Stack Developer',
     period: 'Jan 2025 — Dec 2025',
-    summary: 'BroChill is a social app with 50M+ downloads on Google Play. Worked across backend engineering, subscriptions, internal tools and deployment, directly with the co-founder.',
+    summary: 'BroChill is a social app with 10M+ downloads on Google Play. Worked across backend engineering, subscriptions, internal tools and deployment, directly with the co-founder.',
     stack: ['Node.js', 'Next.js', 'Vue.js', 'MySQL', 'ClickHouse', 'Redis', 'MongoDB', 'Google Play Billing', 'Razorpay', 'Docker'],
     points: [
-      'Designed and built the backend using Node.js, MySQL, Redis and MongoDB for an app with 50M+ downloads.',
+      'Designed and built the backend using Node.js, MySQL, Redis and MongoDB for an app with 10M+ downloads.',
       'Integrated Google Play Billing and built the full subscription and payment flow.',
       'Built alternative billing with Razorpay alongside Google Play Billing, giving users a choice of how to pay.',
       'Improved creator and admin panels so content could be managed faster.',
@@ -192,7 +192,7 @@ export default function HomeContent() {
 
         <div className="experience-intro">
           <h2>Experience building products that people actually use.</h2>
-          <p>Product engineering across OTT streaming, a social app with 50M+ downloads, SaaS and mobility operations.</p>
+          <p>Product engineering across OTT streaming, a social app with 10M+ downloads, SaaS and mobility operations.</p>
         </div>
 
         <div className="experience-list">

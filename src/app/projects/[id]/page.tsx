@@ -2,6 +2,10 @@ import { getProjectById, getAllProjects } from '@/data/projects'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import ProjectDetailClient from '@/components/ProjectDetailClient'
+import ProjectStory from '@/components/ProjectStory'
+import JsonLd from '@/components/JsonLd'
+import { getStory } from '@/data/stories'
+import { projectJsonLd } from '@/lib/jsonld'
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -20,11 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   return {
     title: `${project.title} | Vishwanath Reddy`,
-    description: project.description,
+    description: getStory(id)?.summary ?? project.description,
+    alternates: { canonical: `/projects/${id}` },
     openGraph: {
       title: project.title,
       description: project.description,
       type: 'article',
+      url: `/projects/${id}`,
     },
     twitter: {
       card: 'summary_large_image',
@@ -43,5 +49,13 @@ export default async function ProjectPage({ params }: Props) {
     notFound()
   }
   
-  return <ProjectDetailClient project={project} allProjects={allProjects} />
+  const story = getStory(id)
+
+  return (
+    <>
+      <JsonLd data={projectJsonLd(project, story)} />
+      <ProjectDetailClient project={project} allProjects={allProjects} />
+      {story && <ProjectStory story={story} title={project.title} />}
+    </>
+  )
 }

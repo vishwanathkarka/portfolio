@@ -4,6 +4,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollToTop } from "@/components/ui/ScrollAnimations"
 import GradualBlur from "@/components/GradualBlur"
+import JsonLd from "@/components/JsonLd"
+import { personJsonLd, websiteJsonLd } from "@/lib/jsonld"
 
 const hkGrotesk = localFont({
   src: [
@@ -22,8 +24,24 @@ const instrumentSerif = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vishwanathkarka.com'),
-  title: 'Vishwanath Reddy — Full-stack Developer',
-  description: 'Full-stack developer building useful web products, from thoughtful interfaces to dependable backend systems.',
+  title: 'Vishwanath Reddy Karka — Full Stack & Backend Engineer, Applied AI | Hyderabad',
+  description:
+    'Full stack and backend engineer in Hyderabad building Node.js and TypeScript services and applied AI (LLM APIs, MCP, agents). Software Engineer II at TV2Z. Immediate joiner, open to Bengaluru or remote.',
+  keywords: [
+    'Full Stack Developer Hyderabad',
+    'Backend Developer Hyderabad',
+    'Node.js developer',
+    'TypeScript developer',
+    'Applied AI engineer',
+    'LLM engineer',
+    'GenAI developer',
+    'MCP',
+    'AI agents',
+  ],
+  authors: [{ name: 'Vishwanath Reddy Karka', url: 'https://vishwanathkarka.com' }],
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: '/vishwanath.png',
   },
@@ -52,6 +70,8 @@ export default function RootLayout({
         <link rel="icon" href="/vishwanath.png" />
       </head>
       <body className={`${hkGrotesk.className} ${instrumentSerif.variable}`} suppressHydrationWarning={true}>
+        <JsonLd data={personJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
