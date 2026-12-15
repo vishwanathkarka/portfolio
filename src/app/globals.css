@@ -1739,3 +1739,53 @@ body:has(.portfolio-page) {
 }
 .role-top, .project-peek ul { list-style: disc; }
 .role-top li::marker, .project-peek li::marker { color: var(--portfolio-accent); }
+
+/* ---- Collapsible experience rows, Go deeper cards, sub pages ---- */
+.portfolio-page .role { display: block; padding: 0; overflow: hidden; }
+.portfolio-page .role-head {
+  display: grid; grid-template-columns: 190px minmax(0, 1fr) 200px 24px; gap: 28px; align-items: center;
+  width: 100%; padding: 24px 30px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.portfolio-page .role-head-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--portfolio-muted); }
+.portfolio-page .role-head-meta time { order: -1; }
+.portfolio-page .role-head-meta strong { color: var(--portfolio-ink); font-size: 17px; font-weight: 600; }
+.portfolio-page .role-head-title { font-family: var(--font-hk-grotesk), Arial, sans-serif; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.25; letter-spacing: -.02em; }
+.portfolio-page .role-head-proof { text-align: right; }
+.portfolio-page .role-head-proof b { display: block; font-family: var(--font-hk-grotesk), Arial, sans-serif; font-size: 1.7rem; font-weight: 400; letter-spacing: -.03em; line-height: 1.1; color: var(--portfolio-accent); }
+.portfolio-page .role-head-proof i { display: block; margin-top: 4px; font-style: normal; font-size: 12px; line-height: 1.35; color: var(--portfolio-muted); }
+.portfolio-page .role-chevron { color: var(--portfolio-muted); transition: transform 250ms ease; }
+.portfolio-page .role.is-open .role-chevron { transform: rotate(180deg); }
+.portfolio-page .role-body { padding: 0 30px 30px 248px; }
+.portfolio-page .role-body[hidden] { display: none; }
+.portfolio-page .role-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; font-size: 13px; }
+.portfolio-page .role-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--portfolio-ink); border-bottom: 1px solid var(--portfolio-line); padding-bottom: 2px; }
+.portfolio-page .role-links a:hover { border-color: var(--portfolio-accent); }
+@media (max-width: 760px) {
+  .portfolio-page .role-head { grid-template-columns: 1fr 24px; gap: 10px 12px; padding: 18px 20px; }
+  .portfolio-page .role-head-meta { grid-column: 1; }
+  .portfolio-page .role-chevron { grid-column: 2; grid-row: 1; }
+  .portfolio-page .role-head-title { grid-column: 1 / -1; }
+  .portfolio-page .role-head-proof { grid-column: 1 / -1; text-align: left; }
+  .portfolio-page .role-body { padding: 0 20px 22px; }
+}
+
+.portfolio-page .deeper-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.portfolio-page .deeper-grid a {
+  position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 22px 22px 46px; border-radius: 20px;
+  border: 1px solid var(--portfolio-line); background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  transition: transform 260ms cubic-bezier(.2,.7,.2,1), border-color 260ms ease;
+}
+.portfolio-page .deeper-grid a:hover { transform: translateY(-3px); border-color: rgba(96,211,148,.3); }
+.portfolio-page .deeper-grid strong { font-size: 16px; font-weight: 600; }
+.portfolio-page .deeper-grid span { color: var(--portfolio-muted); font-size: 13.5px; line-height: 1.5; }
+.portfolio-page .deeper-grid svg { position: absolute; left: 22px; bottom: 18px; color: var(--portfolio-accent); }
+@media (max-width: 960px) { .portfolio-page .deeper-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .portfolio-page .deeper-grid { grid-template-columns: 1fr; } }
+
+#about .about-layout { display: block; margin-top: 32px; }
+#about .about-copy { max-width: 46rem; }
+#about .about-copy > a { margin-right: 22px; }
+
+.sub-page .portfolio-header { position: static; }
+.sub-page .experience-intro h1 { margin: 0; font-family: var(--font-hk-grotesk), Arial, sans-serif; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+@media (max-width: 760px) { .sub-page .portfolio-nav { display: none; } }

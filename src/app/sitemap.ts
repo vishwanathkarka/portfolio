@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/`, priority: 1, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/resume`, priority: 0.9, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/projects`, priority: 0.8, changeFrequency: 'monthly' },
+    { url: `${SITE_URL}/systems`, priority: 0.6, changeFrequency: 'monthly' },
+    { url: `${SITE_URL}/stack`, priority: 0.6, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/about`, priority: 0.6, changeFrequency: 'monthly' },
     { url: `${SITE_URL}/contact`, priority: 0.6, changeFrequency: 'monthly' },
   ]

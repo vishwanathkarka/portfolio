@@ -62,6 +62,7 @@ export const experience: Role[] = [
     location: 'Hyderabad, India',
     bullets: [
       'Worked on the BroChill app (10M+ downloads) and on two AI SaaS products, Tellow.AI and EngageON.',
+      'Integrated two payment gateways, Razorpay and Google Play Billing, and set up the feed algorithm.',
       'Built event-driven backend workflows, AI image and video generation, character-training pipelines, dashboards and payments (Razorpay).',
       'Built reusable full-stack components that cut AI model onboarding time by 50%.',
     ],

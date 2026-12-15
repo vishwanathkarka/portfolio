@@ -3,6 +3,7 @@ import Link from 'next/link'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
 import { education, profile, skills } from '@/data/profile'
+import { storyParagraphs } from '@/data/story'
 
 export const metadata: Metadata = {
   title: 'About — Vishwanath Reddy Karka | Full Stack, Backend & Applied AI Engineer',
@@ -31,6 +32,11 @@ export default function AboutPage() {
             I am looking for Full Stack, Backend and applied AI roles (LLM, GenAI, agents) in Hyderabad, Bengaluru or
             remote. {profile.availability}
           </p>
+
+          <h2 className="text-sm uppercase tracking-widest text-emerald-400 mb-4">My story</h2>
+          <div className="space-y-4 text-neutral-400 leading-relaxed mb-8">
+            {storyParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
 
           <h2 className="text-sm uppercase tracking-widest text-emerald-400 mb-4">Skills</h2>
           <dl className="space-y-3 text-neutral-400 mb-8">

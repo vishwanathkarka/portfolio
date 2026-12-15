@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { projects } from '@/data/projects'
 import HeroBuildLog from '@/components/HeroBuildLog'
-import { Stories, Architecture, StackExplorer } from '@/components/DevDemos'
+import { Stories } from '@/components/DevDemos'
+import { experiences } from '@/data/roles'
 import {
   ArrowDown,
   ArrowRight,
@@ -22,109 +23,11 @@ import {
   X,
 } from 'lucide-react'
 
-const experiences = [
-  {
-    owned: 'Discovery, playback and access for an OTT platform',
-    metric: '10+',
-    metricLabel: 'admin CMS modules redesigned for regional content',
-    shipped: ['Search and suggestions', 'Programme guide API', 'Continue Watching'],
-    company: 'TV2Z',
-    website: 'https://tv2z.com/',
-    role: 'Software Engineer II',
-    period: 'Jan 2026 — Present',
-    summary: 'Building core systems for an OTT streaming platform across discovery, playback continuity, subscriber access and content operations.',
-    stack: ['Node.js', 'MySQL', 'Redis', 'Laravel'],
-    points: [
-      'Built the platform search and suggestion system from scratch.',
-      'Replaced full S3 electronic programme guide (EPG) file downloads with an API returning only the requested channels and time window, reducing the amount of data viewers need to download.',
-      'Diagnosed connection overhead on the EPG API and fixed it with connection reuse across Node.js, nginx and CloudFront (the full story is under Problems I solved).',
-      'Built Continue Watching so viewers can return to unfinished content.',
-      'Implemented user access control for subscriptions and content bundles.',
-      'Redesigned regional content setup in the admin CMS across 10+ modules.',
-      'Built digital asset management (DAM) integration for importing channels and collections into the platform.',
-      'Work on onboarding new AI models into the platform.',
-      'Built an MCP-based AI assistant.',
-    ],
-  },
-  {
-    owned: 'Backend, billing and creator tools for a 10M+ app',
-    metric: '10M+',
-    metricLabel: 'downloads on Google Play',
-    shipped: ['Subscriptions and billing', 'Razorpay beside Play Billing', 'Creator and admin panels'],
-    company: 'BroChill',
-    website: 'https://brochill.com/',
-    role: 'Full Stack Developer',
-    period: 'Jan 2025 — Dec 2025',
-    summary: 'BroChill is a social app with 10M+ downloads on Google Play. Worked across backend engineering, subscriptions, internal tools and deployment, directly with the co-founder.',
-    stack: ['Node.js', 'Next.js', 'Vue.js', 'MySQL', 'ClickHouse', 'Redis', 'MongoDB', 'Google Play Billing', 'Razorpay', 'Docker'],
-    points: [
-      'Designed and built the backend using Node.js, MySQL, Redis and MongoDB for an app with 10M+ downloads.',
-      'Integrated Google Play Billing and built the full subscription and payment flow.',
-      'Built alternative billing with Razorpay alongside Google Play Billing, giving users a choice of how to pay.',
-      'Improved creator and admin panels so content could be managed faster.',
-      'Built internal AI-based tools for content recommendations and content processing.',
-      'Worked directly with the co-founder on feature planning, architecture and scaling.',
-      'Set up stable Docker deployments and improved backend performance.',
-    ],
-  },
-  {
-    owned: 'Two AI SaaS platforms, built end to end',
-    metric: '50%',
-    metricLabel: 'less time to onboard a new AI model',
-    shipped: ['EngageON', 'Tellow AI', 'Kafka event workflows'],
-    company: 'Telugu Labs · BroChill',
-    projectId: 'engageon-tellow-ai',
-    website: 'https://tellow.ai/',
-    role: 'Full Stack Developer',
-    period: 'May 2024 — Dec 2024',
-    summary: 'Built two major SaaS platforms, EngageON and Tellow AI, spanning AI generation, model integration, dashboards and payments.',
-    stack: ['Next.js', 'Node.js', 'Redis', 'MySQL', 'ClickHouse', 'Kafka', 'Cloudflare R2', 'Razorpay'],
-    points: [
-      'Built EngageON and Tellow AI using Next.js, Node.js and a multi-database architecture with Redis, MySQL and ClickHouse.',
-      'Designed scalable backend systems and implemented event-driven workflows using Kafka, reducing API response times.',
-      'Integrated AI image and video generation and character training pipelines, with flexible support for different models.',
-      'Built reusable backend and frontend components that reduced AI model onboarding time by 50%.',
-      'Developed end-to-end dashboards, admin systems, user panels and Razorpay payment integrations.',
-    ],
-  },
-  {
-    owned: 'Live recovery tracking for EV fleets',
-    metric: 'Live',
-    metricLabel: 'status, battery and GPS in one workflow',
-    shipped: ['Recovery Tracker', 'Chassis verification', 'Admin dashboards'],
-    company: 'Eveez',
-    projectId: 'eveez-recovery-tracker',
-    website: 'https://eveez.in/',
-    role: 'Full Stack Developer Intern',
-    period: 'Dec 2023 — Apr 2024',
-    summary: 'Developed the Recovery Tracker application for EV vehicles, bringing live status, battery insights and recovery operations into one workflow.',
-    stack: ['Next.js', 'Node.js', 'SQL', 'MongoDB', 'AWS S3', 'Tailwind CSS'],
-    points: [
-      'Developed Recovery Tracker with live status updates, battery insights and real-time vehicle monitoring.',
-      'Implemented vehicle validation through chassis number verification and image uploads with secure AWS S3 storage.',
-      'Built admin dashboards using Next.js and Node.js to track vehicle health, alerts and recovery progress.',
-      'Integrated third-party APIs for real-time vehicle telemetry and GPS tracking.',
-      'Worked across UI development, backend APIs, authentication and deployment support.',
-    ],
-  },
-]
-
 const featuredProjects = projects.slice(0, 3).map(project => ({
   ...project,
   live: project.liveLink,
   source: project.githubLink,
 }))
-
-const skills = [
-  ['Languages', 'JavaScript, TypeScript, Kotlin, Python, Java, HTML, CSS'],
-  ['Frontend', 'React.js, Next.js, Vue.js, Tailwind CSS, SCSS'],
-  ['Backend & automation', 'Node.js, Express.js, REST APIs, Kafka, n8n'],
-  ['Data', 'MySQL, MongoDB, Redis, ClickHouse, Room'],
-  ['Android', 'Jetpack Compose, WorkManager, Hilt'],
-  ['Cloud & tools', 'AWS, Docker, Git, GitHub, Vercel'],
-  ['Design', 'Figma, UI/UX fundamentals'],
-  ['Product thinking', 'Product planning, product analysis, user research, product design fundamentals, SEO, product marketing basics'],
-]
 
 export default function HomeContent() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -133,6 +36,7 @@ export default function HomeContent() {
   const [stuck, setStuck] = useState(false)
   const [peekId, setPeekId] = useState<string | null>(null)
   const [current, setCurrent] = useState('')
+  const [openRole, setOpenRole] = useState(experiences[0].company)
   const email = 'hello@vishwanathkarka.com'
   const emailSubject = 'Project enquiry'
   const emailBody = 'Hi Vishwanath,\n\nI would like to discuss a project or opportunity with you.\n\n'
@@ -151,7 +55,7 @@ export default function HomeContent() {
 
   // Highlights the header link for the section being read.
   useEffect(() => {
-    const owner: Record<string, string> = { work: 'work', debug: 'work', story: 'story', experience: 'experience', systems: 'experience', stack: 'experience', about: 'about', contact: 'contact' }
+    const owner: Record<string, string> = { work: 'work', debug: 'work', experience: 'experience', deeper: 'experience', about: 'about', contact: 'contact' }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((entry) => { if (entry.isIntersecting && window.scrollY >= 300) setCurrent(owner[entry.target.id]) }),
       { rootMargin: '-35% 0px -55% 0px' },
@@ -163,7 +67,7 @@ export default function HomeContent() {
   // Gentle scroll reveal for content below the fold. Skipped for reduced motion and Pause animations.
   useEffect(() => {
     if (motionOff || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const selector = '.portfolio-section .section-label, .portfolio-section .experience-intro, .projects-heading, .featured-project, .role, .stories, .arch, .stackx, .about-layout, .contact-section > *'
+    const selector = '.portfolio-section .section-label, .portfolio-section .experience-intro, .projects-heading, .featured-project, .role, .stories, .about-layout, .deeper-grid, .contact-section > *'
     const io = new IntersectionObserver(
       (entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target) } }),
       { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
@@ -197,7 +101,7 @@ export default function HomeContent() {
         </a>
 
         <nav id="portfolio-navigation" className={menuOpen ? 'portfolio-nav is-open' : 'portfolio-nav'} aria-label="Main navigation">
-          {[['work', 'Work'], ['story', 'My story'], ['experience', 'Experience'], ['about', 'About'], ['contact', 'Contact']].map(([id, label]) => (
+          {[['work', 'Work'], ['experience', 'Experience'], ['about', 'About'], ['contact', 'Contact']].map(([id, label]) => (
             <a key={id} href={`#${id}`} className={current === id ? 'is-current' : undefined} aria-current={current === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
           <button className="motion-toggle" type="button" aria-pressed={motionOff} onClick={() => setMotionOff(!motionOff)}>
@@ -324,24 +228,6 @@ export default function HomeContent() {
         <Stories />
       </section>
 
-      {/* DRAFT for Vishwanath to edit: every line comes from the resume facts and existing site copy.
-          The "why I build products" line is a placeholder in his own words; replace it when ready. */}
-      <section className="portfolio-section portfolio-container" id="story">
-        <div className="section-label">
-          <p>My story</p>
-          <small>From diploma to product engineer</small>
-        </div>
-        <div className="about-layout">
-          <div className="about-copy story-copy">
-            <h2>Started with WordPress, now building backends for products people use.</h2>
-            <p>I started building websites with WordPress in 2019, while studying for a diploma in Computer Science (2018 to 2021). I then did a B.Tech in Computer Science and Engineering (AI &amp; ML) at MLR Institute of Technology (2021 to 2024).</p>
-            <p>In December 2023 I joined EVeez as a full stack intern and built a recovery tracker for electric vehicles. From May 2024 I worked at Telugu Labs and BroChill on the backend of an app with 10M+ downloads and on two AI SaaS products, Tellow AI and EngageON.</p>
-            <p>Since January 2026 I am a Software Engineer II at TV2Z, building the backend of an OTT platform: the programme-guide API, the admin CMS, AI model onboarding and an MCP-based AI assistant.</p>
-            <p>Alongside work I built Still Discount, a course-discovery platform that reached 270K active users, and MinSpend, an Android expense tracker now on Google Play. I care about the whole product, not just the code.</p>
-          </div>
-        </div>
-      </section>
-
       <section className="portfolio-section portfolio-container" id="experience">
         <div className="section-label">
           <p>Where I&apos;ve shipped</p>
@@ -354,72 +240,67 @@ export default function HomeContent() {
         </div>
 
         <div className="role-list">
-          {experiences.map((experience) => (
-            <article className="role" key={experience.company}>
-              <div className="role-meta">
-                <time>{experience.period}</time>
-                <a
-                  href={experience.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Visit ${experience.company} website`}
-                >
-                  <strong>{experience.company}</strong>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-                <small>{experience.role}</small>
-              </div>
+          {experiences.map((experience, index) => {
+            const open = openRole === experience.company
+            const panel = `role-panel-${index}`
+            return (
+              <article className={open ? 'role is-open' : 'role'} key={experience.company}>
+                <button type="button" className="role-head" aria-expanded={open} aria-controls={panel} onClick={() => setOpenRole(open ? '' : experience.company)}>
+                  <span className="role-head-meta">
+                    <time>{experience.period}</time>
+                    <strong>{experience.company}</strong>
+                    <small>{experience.role}</small>
+                  </span>
+                  <span className="role-head-title">{experience.owned}</span>
+                  <span className="role-head-proof"><b>{experience.metric}</b><i>{experience.metricLabel}</i></span>
+                  <ChevronDown className="role-chevron" size={18} aria-hidden="true" />
+                </button>
 
-              <div className="role-main">
-                <h3>{experience.owned}</h3>
-                <p>{experience.summary}</p>
-                <ul className="role-shipped" aria-label="What I shipped">
-                  {experience.shipped.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+                {/* Stays in the page HTML when collapsed, so search engines still read it. */}
+                <div className="role-body" id={panel} hidden={!open}>
+                  <div className="role-main">
+                    <p>{experience.summary}</p>
+                    <ul className="role-shipped" aria-label="What I shipped">
+                      {experience.shipped.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
 
-                <ul className="role-top">{experience.points.slice(0, 3).map((point) => <li key={point}>{point}</li>)}</ul>
+                    <ul className="role-top">{experience.points.slice(0, 3).map((point) => <li key={point}>{point}</li>)}</ul>
 
-                <details>
-                  <summary>{experience.points.length > 3 ? `Show ${experience.points.length - 3} more` : 'Tech stack'} <ChevronDown size={15} aria-hidden="true" /></summary>
-                  <div className="role-more">
-                    <ul>{experience.points.slice(3).map((point) => <li key={point}>{point}</li>)}</ul>
-                    <p className="experience-stack"><strong>Tech stack</strong> {experience.stack.join(', ')}</p>
-                    {experience.projectId && <Link className="experience-case-link" href={`/projects/${experience.projectId}`}>Read the project case study <ArrowRight size={14} aria-hidden="true" /></Link>}
+                    <details>
+                      <summary>{experience.points.length > 3 ? `Show ${experience.points.length - 3} more` : 'Tech stack'} <ChevronDown size={15} aria-hidden="true" /></summary>
+                      <div className="role-more">
+                        <ul>{experience.points.slice(3).map((point) => <li key={point}>{point}</li>)}</ul>
+                        <p className="experience-stack"><strong>Tech stack</strong> {experience.stack.join(', ')}</p>
+                      </div>
+                    </details>
+
+                    <p className="role-links">
+                      <a href={experience.website} target="_blank" rel="noreferrer">Visit {experience.company} <ArrowUpRight size={14} aria-hidden="true" /></a>
+                      {experience.projectId && <Link href={`/projects/${experience.projectId}`}>Read the project case study <ArrowRight size={14} aria-hidden="true" /></Link>}
+                    </p>
                   </div>
-                </details>
-              </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
 
-              <div className="role-proof">
-                <strong>{experience.metric}</strong>
-                <span>{experience.metricLabel}</span>
-              </div>
-            </article>
+      <section className="portfolio-section portfolio-container" id="deeper">
+        <div className="section-label">
+          <p>Go deeper</p>
+          <small>More detail on separate pages</small>
+        </div>
+        <ul className="deeper-grid">
+          {[
+            ['/systems', 'How it\u2019s wired', 'Four systems, step by step'],
+            ['/stack', 'Where I\u2019ve used each tool', 'Every technology linked to the work'],
+            ['/about', 'My story and skills', 'From diploma to product engineer'],
+            ['/resume', 'Résumé', 'The full résumé as a page'],
+          ].map(([href, title, note]) => (
+            <li key={href}><Link href={href}><strong>{title}</strong><span>{note}</span><ArrowRight size={16} aria-hidden="true" /></Link></li>
           ))}
-        </div>
-      </section>
-
-      <section className="portfolio-section portfolio-container" id="systems">
-        <div className="section-label">
-          <p>How it&apos;s wired</p>
-          <small>Four systems</small>
-        </div>
-        <div className="experience-intro">
-          <h2>The systems behind the products.</h2>
-          <p>Pick a product to see how data moves through it and what I decided along the way.</p>
-        </div>
-        <Architecture />
-      </section>
-
-      <section className="portfolio-section portfolio-container" id="stack">
-        <div className="section-label">
-          <p>Where I&apos;ve used it</p>
-          <small>Pick a technology</small>
-        </div>
-        <div className="experience-intro">
-          <h2>Have I used it? Here is where.</h2>
-          <p>Every technology links back to the role and the work it was used for.</p>
-        </div>
-        <StackExplorer roles={experiences} />
+        </ul>
       </section>
 
       <section className="portfolio-section portfolio-container about-section" id="about">
@@ -437,15 +318,8 @@ export default function HomeContent() {
             <ol className="process" aria-label="How I take a product from idea to launch">
               {['Understand the problem', 'Plan the experience', 'Design it', 'Build it', 'Launch', 'Improve'].map((step) => <li key={step}>{step}</li>)}
             </ol>
+            <Link href="/about">Read my story and skills <ArrowRight size={15} /></Link>
             <a href="/Vishwanath-Reddy-Karka-Resume.pdf" target="_blank" rel="noreferrer">Read my résumé <ArrowUpRight size={15} /></a>
-          </div>
-          <div className="skills-list">
-            {skills.map(([title, list]) => (
-              <div key={title}>
-                <span>{title}</span>
-                <ul>{list.split(', ').map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
-            ))}
           </div>
         </div>
       </section>
