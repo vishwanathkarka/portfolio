@@ -22,6 +22,8 @@ export function GET() {
     '## Pages',
     `- [Resume](${SITE_URL}/resume): full resume as plain HTML (PDF: ${SITE_URL}${profile.resumePdf})`,
     `- [Projects](${SITE_URL}/projects): selected projects`,
+    `- [About](${SITE_URL}/about): background, skills and education`,
+    `- [Contact](${SITE_URL}/contact): email and profile links`,
     '',
     '## Projects',
     ...pages,
