@@ -191,6 +191,8 @@ const NODE_H = 42
 const GAP_X = 70
 const ROW_GAP = 22
 
+const ARCH_PROOF: Record<string, string> = { brochill: '10M+', tellow: '50% faster', stilldiscount: '270K users', tv2z: '10+ CMS modules' }
+
 export function Architecture() {
   const [active, setActive] = useState(systems[0].id)
   const system = systems.find((item) => item.id === active) ?? systems[0]
@@ -227,7 +229,7 @@ export function Architecture() {
             className={item.id === active ? 'is-active' : undefined}
             onClick={() => setActive(item.id)}
           >
-            {item.label}<small>{item.note}</small>
+            {item.label}<small>{item.note}</small>{ARCH_PROOF[item.id] && <b className="tab-proof">{ARCH_PROOF[item.id]}</b>}
           </button>
         ))}
       </div>
@@ -324,26 +326,23 @@ const stories = [
   {
     id: 'guide',
     tab: 'Slow programme guide',
+    proof: '~200 ms',
     title: 'Most of the time was not in my code.',
     body: 'A programme-guide request spent about three quarters of its time on connection overhead. Measuring it first showed me where to look.',
   },
   {
     id: 'payments',
     tab: 'Payments',
+    proof: '2 ways to pay',
     title: 'Two ways to pay, and a switch for each.',
     body: 'Google Play\'s billing screen was not great for users, so at BroChill I built Razorpay as an alternative next to Google Play Billing. The backend is designed so a gateway can be switched off, which lets us go fully on Razorpay, and a new gateway is easy to add.',
   },
   {
     id: 'models',
     tab: 'New AI models',
+    proof: '50% faster',
     title: 'A workflow that makes a new model quick to add.',
     body: 'At Tellow AI I designed the generation workflow so any new AI model can be integrated faster. Reusable backend and frontend components cut model onboarding time by 50%.',
-  },
-  {
-    id: 'discount',
-    tab: 'Still Discount',
-    title: 'A full-stack project that learners use to get courses free.',
-    body: 'I built Still Discount end to end. Learners grab courses for free with 100%-off coupon codes, and the platform reached 270K active users (Google Analytics, Dec 2021 to Mar 2026).',
   },
 ]
 
@@ -363,7 +362,7 @@ export function Stories() {
             className={item.id === active ? 'is-active' : undefined}
             onClick={() => setActive(item.id)}
           >
-            {item.tab}
+            {item.tab}<b className="tab-proof">{item.proof}</b>
           </button>
         ))}
       </div>

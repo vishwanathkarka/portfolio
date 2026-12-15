@@ -10,9 +10,9 @@ const entries = [
     kind: 'OTT streaming',
     problem: 'Viewers had to download whole programme-guide files just to see a few channels.',
     call: 'Built an API that returns only the requested channels and time window.',
-    result: 'Less data per viewer, and connection reuse fixed ~200 ms of overhead per request.',
-    metric: '200 ms',
-    metricLabel: 'request overhead removed by reusing connections',
+    result: 'Viewers download less data for each guide request.',
+    metric: 'Search',
+    metricLabel: 'and suggestions built from scratch for the platform',
   },
   {
     id: 'brochill',

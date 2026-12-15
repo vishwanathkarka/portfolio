@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { projects } from '@/data/projects'
 import HeroBuildLog from '@/components/HeroBuildLog'
 import { Stories, Architecture, StackExplorer } from '@/components/DevDemos'
@@ -13,6 +13,7 @@ import {
   Check,
   ChevronDown,
   Copy,
+  Eye,
   FileText,
   Github,
   Linkedin,
@@ -36,11 +37,13 @@ const experiences = [
     points: [
       'Built the platform search and suggestion system from scratch.',
       'Replaced full S3 electronic programme guide (EPG) file downloads with an API returning only the requested channels and time window, reducing the amount of data viewers need to download.',
-      'Diagnosed EPG connection overhead (~200 ms per request versus ~68 ms of app work) and fixed connection reuse across Node.js, nginx and CloudFront.',
+      'Diagnosed connection overhead on the EPG API and fixed it with connection reuse across Node.js, nginx and CloudFront (the full story is under Problems I solved).',
       'Built Continue Watching so viewers can return to unfinished content.',
       'Implemented user access control for subscriptions and content bundles.',
       'Redesigned regional content setup in the admin CMS across 10+ modules.',
       'Built digital asset management (DAM) integration for importing channels and collections into the platform.',
+      'Work on onboarding new AI models into the platform.',
+      'Built an MCP-based AI assistant.',
     ],
   },
   {
@@ -93,7 +96,7 @@ const experiences = [
     projectId: 'eveez-recovery-tracker',
     website: 'https://eveez.in/',
     role: 'Full Stack Developer Intern',
-    period: 'Jan 2024 — Apr 2024',
+    period: 'Dec 2023 — Apr 2024',
     summary: 'Developed the Recovery Tracker application for EV vehicles, bringing live status, battery insights and recovery operations into one workflow.',
     stack: ['Next.js', 'Node.js', 'SQL', 'MongoDB', 'AWS S3', 'Tailwind CSS'],
     points: [
@@ -127,10 +130,20 @@ export default function HomeContent() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [motionOff, setMotionOff] = useState(false)
+  const [stuck, setStuck] = useState(false)
+  const [peekId, setPeekId] = useState<string | null>(null)
   const email = 'hello@vishwanathkarka.com'
   const emailSubject = 'Project enquiry'
   const emailBody = 'Hi Vishwanath,\n\nI would like to discuss a project or opportunity with you.\n\n'
   const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`
+
+  // Header stays full at the top, then turns compact and blurred once the page scrolls.
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   async function copyEmail() {
     try {
@@ -146,7 +159,7 @@ export default function HomeContent() {
     <main className={motionOff ? 'portfolio-page motion-off' : 'portfolio-page'} id="top">
       <div className="portfolio-grid" aria-hidden="true" />
 
-      <header className="portfolio-header portfolio-container">
+      <header className={stuck ? 'portfolio-header portfolio-container is-stuck' : 'portfolio-header portfolio-container'}>
         <a className="email-chip" href={mailtoHref}>
           <span className="email-chip-mark" />
           {email}
@@ -155,7 +168,9 @@ export default function HomeContent() {
         <nav id="portfolio-navigation" className={menuOpen ? 'portfolio-nav is-open' : 'portfolio-nav'} aria-label="Main navigation">
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
+          <a href="#story" onClick={() => setMenuOpen(false)}>My story</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
           <button className="motion-toggle" type="button" aria-pressed={motionOff} onClick={() => setMotionOff(!motionOff)}>
             {motionOff ? 'Play animations' : 'Pause animations'}
           </button>
@@ -190,6 +205,7 @@ export default function HomeContent() {
 
           <div className="hero-actions">
             <a className="primary-action" href="#work">View my work <ArrowDown size={16} /></a>
+            <a className="secondary-action" href="#contact">Contact me <Mail size={16} aria-hidden="true" /></a>
             <a className="secondary-action" href="/Vishwanath-Reddy-Karka-Resume.pdf" target="_blank" rel="noreferrer">View résumé <FileText size={16} aria-hidden="true" /></a>
           </div>
         </div>
@@ -219,18 +235,34 @@ export default function HomeContent() {
 
         <div className="featured-projects">
           {featuredProjects.map((project, index) => (
-            <article className="featured-project" key={project.id}>
-              {project.live ? (
-                <a className="featured-project-image" href={project.live} target="_blank" rel="noreferrer">
-                  <Image src={project.image!} alt={`${project.title} preview`} fill sizes="(max-width: 760px) 100vw, 62vw" />
-                  <span className="featured-project-launch"><ArrowUpRight size={19} /></span>
-                </a>
-              ) : (
-                <div className="featured-project-image">
-                  <Image src={project.image!} alt={`${project.title} preview`} fill sizes="(max-width: 760px) 100vw, 62vw" />
-                  {'status' in project && <span className="featured-project-status">{project.status}</span>}
+            <article className={peekId === project.id ? 'featured-project is-peeking' : 'featured-project'} key={project.id}>
+              <div className="featured-project-media">
+                {project.live ? (
+                  <a className="featured-project-image" href={project.live} target="_blank" rel="noreferrer">
+                    <Image src={project.image!} alt={`${project.title} preview`} fill sizes="(max-width: 760px) 100vw, 62vw" />
+                    <span className="featured-project-launch"><ArrowUpRight size={19} /></span>
+                  </a>
+                ) : (
+                  <div className="featured-project-image">
+                    <Image src={project.image!} alt={`${project.title} preview`} fill sizes="(max-width: 760px) 100vw, 62vw" />
+                    {'status' in project && <span className="featured-project-status">{project.status}</span>}
+                  </div>
+                )}
+                <div className="project-peek" aria-hidden={peekId === project.id ? undefined : true}>
+                  <strong>{project.impact}</strong>
+                  <ul>{project.caseStudy?.contribution.slice(0, 2).map((item) => <li key={item}>{item}</li>)}</ul>
+                  <Link href={`/projects/${project.id}`} tabIndex={peekId === project.id ? 0 : -1}>Read the story <ArrowRight size={14} aria-hidden="true" /></Link>
                 </div>
-              )}
+                <button
+                  type="button"
+                  className="peek-toggle"
+                  aria-expanded={peekId === project.id}
+                  aria-label={`Quick look at ${project.title}`}
+                  onClick={() => setPeekId(peekId === project.id ? null : project.id)}
+                >
+                  <Eye size={14} aria-hidden="true" /> {peekId === project.id ? 'Close' : 'Quick look'}
+                </button>
+              </div>
               <div className="featured-project-copy">
                 <small>0{index + 1} / {project.category}</small>
                 <h3><Link href={`/projects/${project.id}`}>{project.title}</Link></h3>
@@ -254,13 +286,31 @@ export default function HomeContent() {
       <section className="portfolio-section portfolio-container" id="debug">
         <div className="section-label">
           <p>Problems I solved</p>
-          <small>Four stories</small>
+          <small>Three stories</small>
         </div>
         <div className="experience-intro">
           <h2>The hard part was rarely the code itself.</h2>
-          <p>Billing, new AI models, slow requests and free courses. Pick a story to see what I built and why.</p>
+          <p>Slow requests, billing and new AI models. Pick a story to see what I built and why.</p>
         </div>
         <Stories />
+      </section>
+
+      {/* DRAFT for Vishwanath to edit: every line comes from the resume facts and existing site copy.
+          The "why I build products" line is a placeholder in his own words; replace it when ready. */}
+      <section className="portfolio-section portfolio-container" id="story">
+        <div className="section-label">
+          <p>My story</p>
+          <small>From diploma to product engineer</small>
+        </div>
+        <div className="about-layout">
+          <div className="about-copy story-copy">
+            <h2>Started with WordPress, now building backends for products people use.</h2>
+            <p>I started building websites with WordPress in 2019, while studying for a diploma in Computer Science (2018 to 2021). I then did a B.Tech in Computer Science and Engineering (AI &amp; ML) at MLR Institute of Technology (2021 to 2024).</p>
+            <p>In December 2023 I joined EVeez as a full stack intern and built a recovery tracker for electric vehicles. From May 2024 I worked at Telugu Labs and BroChill on the backend of an app with 10M+ downloads and on two AI SaaS products, Tellow AI and EngageON.</p>
+            <p>Since January 2026 I am a Software Engineer II at TV2Z, building the backend of an OTT platform: the programme-guide API, the admin CMS, AI model onboarding and an MCP-based AI assistant.</p>
+            <p>Alongside work I built Still Discount, a course-discovery platform that reached 270K active users, and MinSpend, an Android expense tracker now on Google Play. I care about the whole product, not just the code.</p>
+          </div>
+        </div>
       </section>
 
       <section className="portfolio-section portfolio-container" id="experience">
@@ -298,10 +348,12 @@ export default function HomeContent() {
                   {experience.shipped.map((item) => <li key={item}>{item}</li>)}
                 </ul>
 
+                <ul className="role-top">{experience.points.slice(0, 3).map((point) => <li key={point}>{point}</li>)}</ul>
+
                 <details>
-                  <summary>Everything I did here <ChevronDown size={15} aria-hidden="true" /></summary>
+                  <summary>{experience.points.length > 3 ? `Show ${experience.points.length - 3} more` : 'Tech stack'} <ChevronDown size={15} aria-hidden="true" /></summary>
                   <div className="role-more">
-                    <ul>{experience.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                    <ul>{experience.points.slice(3).map((point) => <li key={point}>{point}</li>)}</ul>
                     <p className="experience-stack"><strong>Tech stack</strong> {experience.stack.join(', ')}</p>
                     {experience.projectId && <Link className="experience-case-link" href={`/projects/${experience.projectId}`}>Read the project case study <ArrowRight size={14} aria-hidden="true" /></Link>}
                   </div>
