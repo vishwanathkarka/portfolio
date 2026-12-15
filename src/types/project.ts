@@ -21,6 +21,7 @@ export interface Project {
   video?: string;
   image?: string;
   liveLink?: string;
+  liveLinkLabel?: string;
   githubLink?: string;
   tags: string[];
   date?: string;
