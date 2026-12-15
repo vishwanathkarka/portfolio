@@ -20,7 +20,7 @@ export default function ProjectDetailClient({ project, allProjects }: { project:
           </div>}
           <ul className="project-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
           <div className="project-story-actions">
-            {project.liveLink && <a className="primary-action" href={project.liveLink} target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {project.liveLink && <a className="primary-action" href={project.liveLink} target="_blank" rel="noreferrer">{project.liveLinkLabel || 'Visit project'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
             {project.githubLink && <a className="secondary-action" href={project.githubLink} target="_blank" rel="noreferrer">View source <Github size={16} aria-hidden="true" /></a>}
           </div>
         </header>

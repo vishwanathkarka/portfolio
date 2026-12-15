@@ -4,6 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { projects } from '@/data/projects'
+import HeroBuildLog from '@/components/HeroBuildLog'
+import { Stories, Architecture, StackExplorer } from '@/components/DevDemos'
 import {
   ArrowDown,
   ArrowRight,
@@ -21,6 +23,10 @@ import {
 
 const experiences = [
   {
+    owned: 'Discovery, playback and access for an OTT platform',
+    metric: '10+',
+    metricLabel: 'admin CMS modules redesigned for regional content',
+    shipped: ['Search and suggestions', 'Programme guide API', 'Continue Watching'],
     company: 'TV2Z',
     website: 'https://tv2z.com/',
     role: 'Software Engineer II',
@@ -38,14 +44,18 @@ const experiences = [
     ],
   },
   {
+    owned: 'Backend, billing and creator tools for a 10M+ app',
+    metric: '10M+',
+    metricLabel: 'downloads on Google Play',
+    shipped: ['Subscriptions and billing', 'Razorpay beside Play Billing', 'Creator and admin panels'],
     company: 'BroChill',
     website: 'https://brochill.com/',
     role: 'Full Stack Developer',
     period: 'Jan 2025 — Dec 2025',
-    summary: 'BroChill is a social app with 50M+ downloads on Google Play. Worked across backend engineering, subscriptions, internal tools and deployment, directly with the co-founder.',
+    summary: 'BroChill is a social app with 10M+ downloads on Google Play. Worked across backend engineering, subscriptions, internal tools and deployment, directly with the co-founder.',
     stack: ['Node.js', 'Next.js', 'Vue.js', 'MySQL', 'ClickHouse', 'Redis', 'MongoDB', 'Google Play Billing', 'Razorpay', 'Docker'],
     points: [
-      'Designed and built the backend using Node.js, MySQL, Redis and MongoDB for an app with 50M+ downloads.',
+      'Designed and built the backend using Node.js, MySQL, Redis and MongoDB for an app with 10M+ downloads.',
       'Integrated Google Play Billing and built the full subscription and payment flow.',
       'Built alternative billing with Razorpay alongside Google Play Billing, giving users a choice of how to pay.',
       'Improved creator and admin panels so content could be managed faster.',
@@ -55,6 +65,10 @@ const experiences = [
     ],
   },
   {
+    owned: 'Two AI SaaS platforms, built end to end',
+    metric: '50%',
+    metricLabel: 'less time to onboard a new AI model',
+    shipped: ['EngageON', 'Tellow AI', 'Kafka event workflows'],
     company: 'Telugu Labs · BroChill',
     projectId: 'engageon-tellow-ai',
     website: 'https://tellow.ai/',
@@ -71,6 +85,10 @@ const experiences = [
     ],
   },
   {
+    owned: 'Live recovery tracking for EV fleets',
+    metric: 'Live',
+    metricLabel: 'status, battery and GPS in one workflow',
+    shipped: ['Recovery Tracker', 'Chassis verification', 'Admin dashboards'],
     company: 'Eveez',
     projectId: 'eveez-recovery-tracker',
     website: 'https://eveez.in/',
@@ -108,6 +126,7 @@ const skills = [
 export default function HomeContent() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [motionOff, setMotionOff] = useState(false)
   const email = 'hello@vishwanathkarka.com'
   const emailSubject = 'Project enquiry'
   const emailBody = 'Hi Vishwanath,\n\nI would like to discuss a project or opportunity with you.\n\n'
@@ -124,7 +143,7 @@ export default function HomeContent() {
   }
 
   return (
-    <main className="portfolio-page" id="top">
+    <main className={motionOff ? 'portfolio-page motion-off' : 'portfolio-page'} id="top">
       <div className="portfolio-grid" aria-hidden="true" />
 
       <header className="portfolio-header portfolio-container">
@@ -134,9 +153,12 @@ export default function HomeContent() {
         </a>
 
         <nav id="portfolio-navigation" className={menuOpen ? 'portfolio-nav is-open' : 'portfolio-nav'} aria-label="Main navigation">
-          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <button className="motion-toggle" type="button" aria-pressed={motionOff} onClick={() => setMotionOff(!motionOff)}>
+            {motionOff ? 'Play animations' : 'Pause animations'}
+          </button>
           <a className="resume-link" href="/Vishwanath-Reddy-Karka-Resume.pdf" target="_blank" rel="noreferrer">
             Résumé <ArrowUpRight size={14} />
           </a>
@@ -155,76 +177,30 @@ export default function HomeContent() {
       </header>
 
       <section className="portfolio-hero portfolio-container">
-        <div className="hero-topline">
+        <div className="hero-copy">
           <div className="hero-status"><span /> Available for new opportunities</div>
-        </div>
 
-        <div className="hero-heading">
-          <h1>
-            <span className="hero-greeting">Hey, I&apos;m</span>
-            <span className="inline-portrait" aria-hidden="true">
-              <Image src="/vishwanath.png" alt="" fill priority sizes="(max-width: 760px) 64px, 96px" />
-            </span>
-            <span className="hero-name">Vishwanath Reddy.</span>
+          <h1 className="hero-title">
+            I turn complex problems into <em>simple products,</em> built on clear thinking.
           </h1>
 
-          <p className="hero-statement">
-            I build <strong>full-stack products</strong> that make complex work feel simple.
+          <p className="hero-context">
+            Software Engineer II at TV2Z in Hyderabad. A full-stack engineer who works across founders, users and data, and picks up whatever the product needs next.
           </p>
-        </div>
 
-        <p className="hero-context">Software Engineer II at TV2Z · Hyderabad<br />Node.js, TypeScript and full-stack engineering across OTT and SaaS.</p>
-
-        <div className="hero-lower">
           <div className="hero-actions">
             <a className="primary-action" href="#work">View my work <ArrowDown size={16} /></a>
             <a className="secondary-action" href="/Vishwanath-Reddy-Karka-Resume.pdf" target="_blank" rel="noreferrer">View résumé <FileText size={16} aria-hidden="true" /></a>
           </div>
         </div>
 
-      </section>
+        <HeroBuildLog paused={motionOff} />
 
-      <section className="portfolio-section portfolio-container" id="experience">
-        <div className="section-label">
-          <p>Work experience</p>
-          <small>2024 — Present</small>
-        </div>
-
-        <div className="experience-intro">
-          <h2>Experience building products that people actually use.</h2>
-          <p>Product engineering across OTT streaming, a social app with 50M+ downloads, SaaS and mobility operations.</p>
-        </div>
-
-        <div className="experience-list">
-          {experiences.map((experience, index) => (
-            <details key={experience.company} open={index < 2}>
-              <summary>
-                <span className="experience-dot">{String(index + 1).padStart(2, '0')}</span>
-                <span className="experience-title">
-                  <a
-                    href={experience.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    aria-label={`Visit ${experience.company} website`}
-                  >
-                    <strong>{experience.company}</strong>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                  <small>{experience.role}</small>
-                </span>
-                <time>{experience.period}</time>
-                <span className="experience-toggle"><ChevronDown size={17} /></span>
-              </summary>
-              <div className="experience-detail">
-                <p>{experience.summary}</p>
-                <p className="experience-stack"><strong>Tech stack</strong> {experience.stack.join(', ')}</p>
-                <ul>{experience.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                {experience.projectId && <Link className="experience-case-link" href={`/projects/${experience.projectId}`}>Read the project case study <ArrowRight size={14} aria-hidden="true" /></Link>}
-              </div>
-            </details>
-          ))}
-        </div>
+        <ul className="proof-strip" aria-label="Highlights">
+          <li><strong>10M+</strong><span>downloads on the app whose backend I built</span></li>
+          <li><strong>50%</strong><span>less time to onboard an AI model</span></li>
+          <li><strong>10+</strong><span>admin CMS modules redesigned</span></li>
+        </ul>
       </section>
 
       <section className="portfolio-section portfolio-container" id="work">
@@ -265,7 +241,7 @@ export default function HomeContent() {
                 <p className="project-impact"><span aria-hidden="true" />{project.impact}</p>
                 <div>
                   <Link href={`/projects/${project.id}`}>Project details <ArrowRight size={14} /></Link>
-                  {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14} /></a>}
+                  {project.live && <a href={project.live} target="_blank" rel="noreferrer">{project.liveLinkLabel || 'Live project'} <ArrowUpRight size={14} /></a>}
                   {project.source && <a href={project.source} target="_blank" rel="noreferrer">Source <Github size={14} /></a>}
                   {!project.live && !project.source && <span className="project-coming-soon">Coming soon</span>}
                 </div>
@@ -273,6 +249,96 @@ export default function HomeContent() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="portfolio-section portfolio-container" id="debug">
+        <div className="section-label">
+          <p>Problems I solved</p>
+          <small>Four stories</small>
+        </div>
+        <div className="experience-intro">
+          <h2>The hard part was rarely the code itself.</h2>
+          <p>Billing, new AI models, slow requests and free courses. Pick a story to see what I built and why.</p>
+        </div>
+        <Stories />
+      </section>
+
+      <section className="portfolio-section portfolio-container" id="experience">
+        <div className="section-label">
+          <p>Where I&apos;ve shipped</p>
+          <small>2024 — Present</small>
+        </div>
+
+        <div className="experience-intro">
+          <h2>Four teams, one habit: ship the thing people actually use.</h2>
+          <p>OTT streaming, a social app with 10M+ downloads, AI SaaS and EV operations. Each role below leads with what I owned and the result.</p>
+        </div>
+
+        <div className="role-list">
+          {experiences.map((experience) => (
+            <article className="role" key={experience.company}>
+              <div className="role-meta">
+                <time>{experience.period}</time>
+                <a
+                  href={experience.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Visit ${experience.company} website`}
+                >
+                  <strong>{experience.company}</strong>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <small>{experience.role}</small>
+              </div>
+
+              <div className="role-main">
+                <h3>{experience.owned}</h3>
+                <p>{experience.summary}</p>
+                <ul className="role-shipped" aria-label="What I shipped">
+                  {experience.shipped.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+
+                <details>
+                  <summary>Everything I did here <ChevronDown size={15} aria-hidden="true" /></summary>
+                  <div className="role-more">
+                    <ul>{experience.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                    <p className="experience-stack"><strong>Tech stack</strong> {experience.stack.join(', ')}</p>
+                    {experience.projectId && <Link className="experience-case-link" href={`/projects/${experience.projectId}`}>Read the project case study <ArrowRight size={14} aria-hidden="true" /></Link>}
+                  </div>
+                </details>
+              </div>
+
+              <div className="role-proof">
+                <strong>{experience.metric}</strong>
+                <span>{experience.metricLabel}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="portfolio-section portfolio-container" id="systems">
+        <div className="section-label">
+          <p>How it&apos;s wired</p>
+          <small>Four systems</small>
+        </div>
+        <div className="experience-intro">
+          <h2>The systems behind the products.</h2>
+          <p>Pick a product to see how data moves through it and what I decided along the way.</p>
+        </div>
+        <Architecture />
+      </section>
+
+      <section className="portfolio-section portfolio-container" id="stack">
+        <div className="section-label">
+          <p>Where I&apos;ve used it</p>
+          <small>Pick a technology</small>
+        </div>
+        <div className="experience-intro">
+          <h2>Have I used it? Here is where.</h2>
+          <p>Every technology links back to the role and the work it was used for.</p>
+        </div>
+        <StackExplorer roles={experiences} />
       </section>
 
       <section className="portfolio-section portfolio-container about-section" id="about">
@@ -287,11 +353,17 @@ export default function HomeContent() {
             <p>
               My journey started with WordPress in 2019 and grew into full-stack product development. Today I work across the complete product journey—from understanding the problem and planning the experience to designing, building, launching and improving the final product. I combine full-stack engineering with practical product thinking, UI/UX fundamentals and growth awareness.
             </p>
+            <ol className="process" aria-label="How I take a product from idea to launch">
+              {['Understand the problem', 'Plan the experience', 'Design it', 'Build it', 'Launch', 'Improve'].map((step) => <li key={step}>{step}</li>)}
+            </ol>
             <a href="/Vishwanath-Reddy-Karka-Resume.pdf" target="_blank" rel="noreferrer">Read my résumé <ArrowUpRight size={15} /></a>
           </div>
           <div className="skills-list">
             {skills.map(([title, list]) => (
-              <div key={title}><span>{title}</span><p>{list}</p></div>
+              <div key={title}>
+                <span>{title}</span>
+                <ul>{list.split(', ').map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
             ))}
           </div>
         </div>
@@ -299,7 +371,7 @@ export default function HomeContent() {
 
       <section className="contact-section portfolio-container" id="contact">
         <div className="contact-glow" aria-hidden="true" />
-        <p className="contact-kicker">Have a project or opportunity?</p>
+        <p className="contact-kicker">Hiring for a product or engineering role?</p>
         <h2>Let&apos;s build something useful.</h2>
         <a className="contact-email" href={mailtoHref}>{email}</a>
 

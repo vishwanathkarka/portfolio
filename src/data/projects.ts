@@ -182,7 +182,9 @@ export const projects: Project[] = [
     "category": "Android · Personal finance",
     "impact": "Reference-aware transaction deduplication",
     "role": "Native Android development",
-    "status": "Internal testing",
+    "status": "Live on Google Play",
+    "liveLink": "https://play.google.com/store/apps/details?id=com.minspend.expensetracker&hl=en_IN",
+    "liveLinkLabel": "Get it on Google Play",
     "description": "A native Android expense tracker that turns bank SMS alerts into categorized transactions, budgets and spending reports.",
     "longDescription": "MinSpend is built with Kotlin and Jetpack Compose, using Room for local data, Hilt for dependency injection and WorkManager for background tasks. Its SMS pipeline scopes parsing rules by bank sender, extracts transaction details and checks for duplicates before saving. The app also includes category budgets, bill reminders, reports, backup tools and a home-screen widget.",
     "image": "/images/minspend-expenses-autopilot.png",
@@ -193,7 +195,7 @@ export const projects: Project[] = [
       "WorkManager",
       "Hilt"
     ],
-    "date": "In development · Internal testing",
+    "date": "Available on Google Play · Android",
     "caseStudy": {
       "problem": "Manual transaction entry is easy to abandon, but automatic import introduces its own problems: inconsistent SMS formats, repeated alerts and separate payments with identical amounts.",
       "contribution": [
@@ -203,7 +205,7 @@ export const projects: Project[] = [
         "Kept unmatched merchants in an explicit uncategorized state, so users can distinguish unresolved imports from intentionally categorized spending.",
         "Added background import and reminder workers, CSV/PDF report generation, backup code and an expense widget."
       ],
-      "outcome": "A working codebase in internal testing. The repository contains unit tests for parsing, reference-aware deduplication, budget math and other business logic; no public adoption or accuracy figure is claimed."
+      "outcome": "Published on Google Play for Android. The app brings SMS-based expense tracking, category budgets, spending reports and bill reminders into one native experience. The repository includes unit tests for parsing, reference-aware deduplication, budget math and other business logic."
     },
     "architecture": [
       {

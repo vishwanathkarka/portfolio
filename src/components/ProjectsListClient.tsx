@@ -28,7 +28,10 @@ export default function ProjectsListClient({ projects }: { projects: Project[] }
               <h2>{external ? <a href={destination} target="_blank" rel="noreferrer">{project.title}</a> : <Link href={destination}>{project.title}</Link>}</h2>
               <p className="project-index-description">{project.description}</p>
               <ul className="project-tags" aria-label={`${project.title} technologies`}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-              {external ? <a className="project-back" href={destination} target="_blank" rel="noreferrer">{action} {project.githubLink ? <Github size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}</a> : <Link className="project-back" href={destination}>{action} <ArrowRight size={16} aria-hidden="true" /></Link>}
+              <div className="project-detail-actions">
+                {hasCaseStudy && project.liveLink && project.liveLinkLabel && <a href={project.liveLink} target="_blank" rel="noreferrer">{project.liveLinkLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+                {external ? <a className="project-back" href={destination} target="_blank" rel="noreferrer">{action} {project.githubLink ? <Github size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}</a> : <Link className="project-back" href={destination}>{action} <ArrowRight size={16} aria-hidden="true" /></Link>}
+              </div>
             </div>
           </article>
           )

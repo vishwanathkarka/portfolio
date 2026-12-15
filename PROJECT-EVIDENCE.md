@@ -43,7 +43,7 @@ Source: `/home/pavan/Downloads/Expense-Tracker-android-playstore`.
 - `sms/SmsAutoSave.kt`: explicit uncategorized fallback.
 - `app/src/test/.../SmsDedupTest.kt`: tests for reference and batch behavior exist; they were read, not executed as part of portfolio validation.
 - `report/ReportPdfGenerator.kt`, `ReportCsvGenerator.kt`, `data/backup/`, `reminders/`, widget resources: reporting, backup, reminders and widget implementation.
-- Internal testing status comes from existing portfolio context. No public launch, user count, parser accuracy or test-pass claim is inferred from source alone.
+- Public launch confirmed by the owner on 2026-10-28, with the Google Play listing: https://play.google.com/store/apps/details?id=com.minspend.expensetracker&hl=en_IN. This supersedes the previous internal-testing status. The listing could not be independently fetched during this update. No user count, parser accuracy or test-pass claim is inferred from source alone.
 
 Next: capture home, import review and budget screens with demo data; record a short import-to-report walkthrough. No suitable app screenshots were found in the reviewed checkout, so existing cover artwork remains. Do not publish raw banking SMS datasets or financial records.
 
