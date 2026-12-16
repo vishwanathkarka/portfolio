@@ -11,7 +11,8 @@ export function GET() {
     .map((r) => `- ${r.title}, ${r.company}, ${r.start} to ${r.end}${r.location ? ` (${r.location})` : ''}`)
   const pages = projects.map((p) => {
     const summary = getStory(p.id)?.summary ?? p.description
-    return `- [${p.title}](${SITE_URL}/projects/${p.id}): ${summary}`
+    const live = p.liveLink ? ` ${p.liveLink.includes('play.google.com') ? 'Google Play' : 'Live'}: ${p.liveLink}` : ''
+    return `- [${p.title}](${SITE_URL}/projects/${p.id}): ${summary}${live}`
   })
 
   const body = [

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
+import EmailOff from '@/components/EmailOff'
 import { profile } from '@/data/profile'
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function ContactPage() {
           <h1 className="text-3xl sm:text-4xl font-semibold text-neutral-100 tracking-tight mb-3">Contact</h1>
           <p className="text-neutral-400 leading-relaxed mb-6">{profile.availability}</p>
           <ul className="space-y-3 text-neutral-400">
-            <li>Email: <a href={`mailto:${profile.email}`} className={linkClass}>{profile.email}</a></li>
+            <li>Email: <EmailOff><a href={`mailto:${profile.email}`} className={linkClass}>{profile.email}</a></EmailOff></li>
             <li>GitHub: <a href={profile.links.github} className={linkClass}>{profile.links.github}</a></li>
             <li>LinkedIn: <a href={profile.links.linkedin} className={linkClass}>{profile.links.linkedin}</a></li>
             <li>LeetCode: <a href={profile.links.leetcode} className={linkClass}>{profile.links.leetcode}</a></li>

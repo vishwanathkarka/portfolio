@@ -14,8 +14,8 @@ export default function ProjectDetailClient({ project, allProjects }: { project:
           <p className="project-eyebrow">{project.date}</p>
           <h1>{project.title}</h1>
           <p className="project-lede">{project.description}</p>
-          {(project.role || project.status) && <div className="project-facts">
-            {project.role && <p><span>Focus</span>{project.role}</p>}
+          {(project.myRole || project.role || project.status) && <div className="project-facts">
+            {(project.myRole || project.role) && <p><span>My role</span>{project.myRole ?? project.role}</p>}
             {project.status && <p><span>Status</span>{project.status}</p>}
           </div>}
           <ul className="project-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>

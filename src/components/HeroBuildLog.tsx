@@ -8,7 +8,7 @@ const entries = [
     id: 'tv2z',
     tab: 'TV2Z',
     kind: 'OTT streaming',
-    problem: 'Viewers had to download whole programme-guide files just to see a few channels.',
+    problem: 'Viewers had to download whole program-guide files just to see a few channels.',
     call: 'Built an API that returns only the requested channels and time window.',
     result: 'Viewers download less data for each guide request.',
     metric: 'Search',

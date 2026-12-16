@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { projects } from '@/data/projects'
 import HeroBuildLog from '@/components/HeroBuildLog'
+import EmailOff from '@/components/EmailOff'
 import { Stories } from '@/components/DevDemos'
 import { experiences } from '@/data/roles'
 import {
@@ -95,10 +96,12 @@ export default function HomeContent() {
       <div className="portfolio-grid" aria-hidden="true" />
 
       <header className={stuck ? 'portfolio-header portfolio-container is-stuck' : 'portfolio-header portfolio-container'}>
-        <a className="email-chip" href={mailtoHref}>
-          <span className="email-chip-mark" />
-          {email}
-        </a>
+        <EmailOff>
+          <a className="email-chip" href={mailtoHref}>
+            <span className="email-chip-mark" />
+            {email}
+          </a>
+        </EmailOff>
 
         <nav id="portfolio-navigation" className={menuOpen ? 'portfolio-nav is-open' : 'portfolio-nav'} aria-label="Main navigation">
           {[['work', 'Work'], ['experience', 'Experience'], ['about', 'About'], ['contact', 'Contact']].map(([id, label]) => (
@@ -133,7 +136,7 @@ export default function HomeContent() {
           </h1>
 
           <p className="hero-context">
-            Open to full-stack, backend and AI engineer roles in Hyderabad, Bengaluru or remote. Immediate joiner. I work across founders, users and data, and pick up whatever the product needs next.
+            I work across founders, users and data, and pick up whatever the product needs next.
           </p>
 
           <div className="hero-actions">
@@ -141,6 +144,7 @@ export default function HomeContent() {
             <a className="secondary-action" href="#contact">Contact me <Mail size={16} aria-hidden="true" /></a>
             <a className="secondary-action" href="/Vishwanath-Reddy-Karka-Resume.pdf" target="_blank" rel="noreferrer">View résumé <FileText size={16} aria-hidden="true" /></a>
           </div>
+          <p className="hero-target">Backend and applied AI engineer, open to roles in Hyderabad, Bengaluru or remote. Immediate joiner.</p>
         </div>
 
         <HeroBuildLog paused={motionOff} />
@@ -235,7 +239,7 @@ export default function HomeContent() {
         </div>
 
         <div className="experience-intro">
-          <h2>Four teams, one habit: ship the thing people actually use.</h2>
+          <h2>Three teams, one habit: ship the thing people actually use.</h2>
           <p>OTT streaming, a social app with 10M+ downloads, AI SaaS and EV operations. Each role below leads with what I owned and the result.</p>
         </div>
 
@@ -328,11 +332,11 @@ export default function HomeContent() {
         <div className="contact-glow" aria-hidden="true" />
         <p className="contact-kicker">Hiring for a product or engineering role?</p>
         <h2>Let&apos;s build something useful.</h2>
-        <a className="contact-email" href={mailtoHref}>{email}</a>
+        <EmailOff><a className="contact-email" href={mailtoHref}>{email}</a></EmailOff>
 
         <div className="contact-links">
           <button type="button" onClick={copyEmail}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy email'}</button>
-          <a href={mailtoHref}><Mail size={15} /> Email</a>
+          <EmailOff><a href={mailtoHref}><Mail size={15} /> Email</a></EmailOff>
           <a href="https://github.com/vishwanathkarka" target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
           <a href="https://www.linkedin.com/in/vishwanathreddykarka/" target="_blank" rel="noreferrer"><Linkedin size={15} /> LinkedIn</a>
         </div>

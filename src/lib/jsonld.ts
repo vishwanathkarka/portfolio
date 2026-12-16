@@ -13,7 +13,7 @@ export const personJsonLd = () => ({
   image: `${SITE_URL}/vishwanath.png`,
   email: profile.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
-  worksFor: { '@type': 'Organization', name: 'TV2Z' },
+  worksFor: { '@type': 'Organization', name: 'TV2Z', url: 'https://tv2z.com/' },
   alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
   knowsAbout: skills.flatMap((s) => s.items),
   sameAs: Object.values(profile.links),

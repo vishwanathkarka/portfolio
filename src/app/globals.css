@@ -1253,6 +1253,7 @@ body:has(.portfolio-page) {
 
 .portfolio-page .hero-context { max-width: 34em; margin-top: 28px; }
 .portfolio-page .hero-actions { margin-top: 36px; }
+.portfolio-page .hero-target { margin: 18px 0 0; max-width: 34em; color: var(--portfolio-ink); font-size: 15px; line-height: 1.55; }
 
 .buildlog {
   border: 1px solid var(--portfolio-line);

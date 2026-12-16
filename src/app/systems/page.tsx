@@ -4,7 +4,7 @@ import { Architecture } from '@/components/DevDemos'
 
 export const metadata: Metadata = {
   title: 'How it’s wired — Systems built by Vishwanath Reddy Karka',
-  description: 'Simplified flows for four systems Vishwanath built: BroChill tracking and feed, Tellow AI generation workflow, Still Discount offers and auto-posting, and TV2Z OTT streaming.',
+  description: 'Simplified flows for four systems Vishwanath built: BroChill tracking and feed, Tellow AI generation workflow, StillDiscount offers and auto-posting, and TV2Z OTT streaming.',
   alternates: { canonical: '/systems' },
 }
 

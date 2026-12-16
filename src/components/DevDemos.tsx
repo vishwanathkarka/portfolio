@@ -6,13 +6,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 // PROJECT-EVIDENCE.md. No new metrics.
 
 /* -------------------------------------------------------------------------- */
-/* 1. Request waterfall: the programme-guide fix                               */
+/* 1. Request waterfall: the program-guide fix                               */
 /* -------------------------------------------------------------------------- */
 
 const steps = [
   {
     title: 'Ship the slice',
-    text: 'Instead of downloading whole programme-guide files from S3, the API returns only the requested channels and time window.',
+    text: 'Instead of downloading whole program-guide files from S3, the API returns only the requested channels and time window.',
   },
   {
     title: 'Measure the request',
@@ -144,7 +144,7 @@ const systems: System[] = [
   },
   {
     id: 'stilldiscount',
-    label: 'Still Discount',
+    label: 'StillDiscount',
     note: 'Offers and auto-posting',
     nodes: [
       { id: 'creator', label: 'Creator offers', c: 0, r: 0 },
@@ -161,7 +161,7 @@ const systems: System[] = [
     edges: [['creator', 'verify'], ['verify', 'partner'], ['partner', 'mysql'], ['learner', 'notify'], ['sched', 'img'], ['img', 'social'], ['social', 'ga']],
     notes: [
       'Creators and users share offers or report that one has ended. I verify each one, call the partner API, and insert the result into MySQL.',
-      'Logged-in learners have their views and enrolments tracked, and are asked for their preferences. When a coupon has expired, they can tap a button to be notified when the course is free again. There are newsletters too.',
+      'Logged-in learners have their views and enrollments tracked, and are asked for their preferences. When a coupon has expired, they can tap a button to be notified when the course is free again. There are newsletters too.',
       'After a set time, a scheduler picks up courses, shortens the links, generates an image for the topic and category, adds an attractive title and posts to social media.',
       'Each link carries its source, so clicks show up in Google Analytics.',
     ],
@@ -180,7 +180,7 @@ const systems: System[] = [
     ],
     edges: [['app', 'cf'], ['cf', 'nginx'], ['nginx', 'node'], ['node', 'redis'], ['node', 'mysql']],
     notes: [
-      'A programme-guide request travels from the viewer app through CloudFront and nginx to Node.js.',
+      'A program-guide request travels from the viewer app through CloudFront and nginx to Node.js.',
       'Fixing connection reuse across those hops removed most of the time that was not app work.',
     ],
   },
@@ -325,10 +325,10 @@ function PaymentSwitch() {
 const stories = [
   {
     id: 'guide',
-    tab: 'Slow programme guide',
+    tab: 'Slow program guide',
     proof: '~200 ms',
     title: 'Most of the time was not in my code.',
-    body: 'A programme-guide request spent about three quarters of its time on connection overhead. Measuring it first showed me where to look.',
+    body: 'A program-guide request spent about three quarters of its time on connection overhead. Measuring it first showed me where to look.',
   },
   {
     id: 'payments',

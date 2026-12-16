@@ -44,7 +44,7 @@ export const experience: Role[] = [
     location: 'Hyderabad, India',
     bullets: [
       'Build the Node.js / TypeScript backend for the OTT platform.',
-      'Built the programme-guide (EPG) API.',
+      'Built the program-guide (EPG) API.',
       'Work on the admin CMS.',
       'Onboard new AI models into the platform.',
       'Built an MCP-based AI assistant.',
@@ -109,7 +109,7 @@ export const projectSummaries: ProjectSummary[] = [
   {
     name: 'MinSpend',
     href: '/projects/minspend',
-    line: 'Android expense tracker on Google Play that turns bank SMS alerts into categorised transactions. Kotlin, Jetpack Compose, Room.',
+    line: 'Android expense tracker on Google Play that turns bank SMS alerts into categorized transactions. Kotlin, Jetpack Compose, Room.',
   },
   {
     name: 'Abnormal Event Detection',

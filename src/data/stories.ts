@@ -24,7 +24,7 @@ export const stories: ProjectStory[] = [
   {
     id: 'minspend',
     summary:
-      'MinSpend is a native Android expense tracker that reads bank SMS alerts on the device and turns them into categorised transactions, budgets, reports and bill reminders. Live on Google Play.',
+      'MinSpend is a native Android expense tracker that reads bank SMS alerts on the device and turns them into categorized transactions, budgets, reports and bill reminders. Live on Google Play.',
     schema: {
       type: 'SoftwareApplication',
       category: 'FinanceApplication',
@@ -50,7 +50,7 @@ export const stories: ProjectStory[] = [
         heading: 'What happened',
         paragraphs: [
           'A privacy policy page for the Play Store listing was added on 24 July 2026. On 24 October 2026 the policy was rewritten to match the 1.0 app: SMS reading, Firebase analytics and crash reports, no advertising ID, with the retired bubble and Sheets sync removed.',
-          'The app was published on Google Play, confirmed on 28 October 2026. No download, user or parser-accuracy figures are published here because none have been measured and supplied.',
+          'The app was published on Google Play, confirmed on 28 October 2026. No download, user or parser-accuracy figures are published here because none have been measured.',
         ],
       },
     ],
@@ -75,13 +75,13 @@ export const stories: ProjectStory[] = [
       {
         heading: 'The problem it tackles',
         paragraphs: [
-          'Course coupons expire quickly. Keeping a catalogue that people can actually search, and getting fresh offers in front of them, takes more than a hand-edited list.',
+          'Course coupons expire quickly. Keeping a catalog that people can actually search, and getting fresh offers in front of them, takes more than a hand-edited list.',
         ],
       },
       {
         heading: 'What happened',
         paragraphs: [
-          'The product is live at stilldiscount.com. Google Analytics 4 reports 270K active users and 268K new users between 1 December 2021 and 31 March 2026, of which 146K new users came from organic social. These are rounded report values and measure traffic, not enrolments or unique people.',
+          'The product is live at stilldiscount.com. Google Analytics 4 reports 270K active users and 268K new users between 1 December 2021 and 31 March 2026, of which 146K new users came from organic social. These are rounded report values and measure traffic, not enrollments or unique people.',
         ],
       },
     ],

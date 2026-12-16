@@ -11,6 +11,7 @@ export interface Project {
   category?: string;
   impact?: string;
   role?: string;
+  myRole?: string;
   status?: string;
   metrics?: Array<{ value: string; label: string }>;
   metricsNote?: string;

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
 import JsonLd from '@/components/JsonLd'
+import EmailOff from '@/components/EmailOff'
 import { education, experience, profile, projectSummaries, skills } from '@/data/profile'
 import { resumeJsonLd } from '@/lib/jsonld'
 
@@ -45,7 +46,7 @@ export default function ResumePage() {
               {profile.location} · {profile.availability}
             </p>
             <p className="text-neutral-400 mt-2">
-              <a href={`mailto:${profile.email}`} className={linkClass}>{profile.email}</a>
+              <EmailOff><a href={`mailto:${profile.email}`} className={linkClass}>{profile.email}</a></EmailOff>
               {' · '}
               <a href={profile.links.github} className={linkClass}>GitHub</a>
               {' · '}

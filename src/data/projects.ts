@@ -3,13 +3,14 @@ import { Project } from '@/types/project'
 export const projects: Project[] = [
   {
     "id": "still-discount",
-    "title": "Still Discount",
+    "title": "StillDiscount",
     "category": "Full Stack · Learning",
     "impact": "270K active users · Dec 2021–Mar 2026",
     "role": "Full-stack development & automation",
+    "myRole": "I built it end to end: the Next.js frontend, the TypeScript/Express API and the node-cron scheduler.",
     "status": "Live product",
     "description": "A course-discovery platform connecting learners with free Udemy coupons, backed by a dedicated API and automated publishing scheduler.",
-    "longDescription": "Still Discount combines a Next.js frontend, a TypeScript/Express API and a separate scheduled-job service. The product covers course search, filtering, discovery and distribution, while background jobs import offers and prepare content for publishing. The supplied GA4 acquisition report shows 270K active users over December 2021 through March 2026.",
+    "longDescription": "StillDiscount combines a Next.js frontend, a TypeScript/Express API and a separate scheduled-job service. The product covers course search, filtering, discovery and distribution, while background jobs import offers and prepare content for publishing. The GA4 acquisition report shows 270K active users over December 2021 through March 2026.",
     "image": "/images/stilldiscount-free-courses-hero.png",
     "liveLink": "https://stilldiscount.com/",
     "tags": [
@@ -23,14 +24,14 @@ export const projects: Project[] = [
     ],
     "date": "2021 — Present",
     "caseStudy": {
-      "problem": "Course coupons expire quickly. Keeping a discoverable catalogue and distributing fresh offers requires more than a manually updated listing.",
+      "problem": "Course coupons expire quickly. Keeping a discoverable catalog and distributing fresh offers requires more than a manually updated listing.",
       "contribution": [
         "Built a Next.js discovery experience with course filtering, search, account flows and paginated content.",
         "Implemented a TypeScript/Express API with validated requests, authentication, operation-specific rate limits and MySQL-backed course data.",
         "Separated scheduled course imports, poster generation, webhooks and Telegram publishing into a dedicated node-cron service.",
         "Added shared infrastructure for Redis caching and ClickHouse, alongside job execution logs and health-check routines."
       ],
-      "outcome": "GA4 reports 270K active users and 268K new users for 1 December 2021–31 March 2026. The previously supplied résumé separately reports 185,000+ learners enrolled for free; the analytics screenshot measures traffic, not enrollments."
+      "outcome": "GA4 reports 270K active users and 268K new users for 1 December 2021–31 March 2026. The résumé separately reports 185,000+ learners enrolled for free; the analytics screenshot measures traffic, not enrollments."
     },
     "metrics": [
       {
@@ -46,7 +47,7 @@ export const projects: Project[] = [
         "label": "New users from organic social"
       }
     ],
-    "metricsNote": "Google Analytics 4 · 1 Dec 2021–31 Mar 2026 · Rounded values shown in the supplied acquisition report.",
+    "metricsNote": "Google Analytics 4 · 1 Dec 2021–31 Mar 2026 · Rounded values shown in the acquisition report.",
     "architecture": [
       {
         "title": "Discover",
@@ -58,7 +59,7 @@ export const projects: Project[] = [
       },
       {
         "title": "Refresh",
-        "detail": "Scheduled import jobs bring new offers into the catalogue."
+        "detail": "Scheduled import jobs bring new offers into the catalog."
       },
       {
         "title": "Distribute",
@@ -82,7 +83,7 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/still-discount-analytics.png",
-        "alt": "Still Discount GA4 acquisition overview showing 270K active users for December 2021 through March 2026",
+        "alt": "StillDiscount GA4 acquisition overview showing 270K active users for December 2021 through March 2026",
         "caption": "Original GA4 acquisition overview. The reporting period is 1 Dec 2021–31 Mar 2026; these are period totals, not monthly active users.",
         "width": 1839,
         "height": 921
@@ -101,6 +102,7 @@ export const projects: Project[] = [
     "category": "AI/ML · Video analysis",
     "impact": "Four event classes · Detection to clip review",
     "role": "Computer vision & web integration",
+    "myRole": "Computer vision and web integration for an academic prototype: YOLOv8 inference with OpenCV, and the Flask pages for sign-in, streaming and review.",
     "status": "Academic prototype",
     "description": "A YOLOv8 and Flask prototype that detects four event classes in video, records event clips and makes them available for review.",
     "longDescription": "Developed from January to May 2024, this system connects YOLOv8 inference, OpenCV video processing, Flask pages and Cloudinary storage. The code handles accident, fighting, kidnapping and chain-snatching classes. The repository includes example detections, a presentation and the final project report.",
@@ -117,7 +119,7 @@ export const projects: Project[] = [
     "caseStudy": {
       "problem": "Continuous video monitoring asks a human operator to notice relevant events and find the right footage afterward. The project explores connecting detection directly to recording and review.",
       "contribution": [
-        "Integrated YOLOv8 inference with OpenCV frame processing and class-labelled bounding boxes.",
+        "Integrated YOLOv8 inference with OpenCV frame processing and class-labeled bounding boxes.",
         "Used a confidence gate above 0.5 in the detection code to trigger an audio signal and start event recording.",
         "Wrote detected video segments to files and uploaded them to Cloudinary for later access.",
         "Built Flask pages for sign-in, video input, streaming and dashboard review."
@@ -155,7 +157,7 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/yolo-detection-examples.jpg",
-        "alt": "Repository montage of labelled example detections for accidents, fighting, kidnapping and chain snatching",
+        "alt": "Repository montage of labeled example detections for accidents, fighting, kidnapping and chain snatching",
         "caption": "Example detections from the project repository. Labels and boxes show model outputs on sample imagery, not a benchmark.",
         "width": 1759,
         "height": 1407
@@ -182,6 +184,7 @@ export const projects: Project[] = [
     "category": "Android · Personal finance",
     "impact": "Reference-aware transaction deduplication",
     "role": "Native Android development",
+    "myRole": "I built the native Android app: the Compose interface, bank-scoped SMS parsing with duplicate checks, budgets, reports and reminders.",
     "status": "Live on Google Play",
     "liveLink": "https://play.google.com/store/apps/details?id=com.minspend.expensetracker&hl=en_IN",
     "liveLinkLabel": "Get it on Google Play",
@@ -246,6 +249,7 @@ export const projects: Project[] = [
     "category": "SaaS · AI creation",
     "impact": "Reusable AI components · 50% faster model onboarding",
     "role": "Full-stack product development",
+    "myRole": "Full-stack developer at Telugu Labs (BroChill): product interfaces, backend systems, AI model integration, admin tools and payments.",
     "status": "Professional product work",
     "description": "Two SaaS platforms with event-driven backends, AI image and video generation, character training, and integrated product dashboards.",
     "longDescription": "Across EngageON and Tellow AI, the work spanned product interfaces, backend systems, AI model integration, admin tools and payments. The architecture combined Next.js and Node.js with Redis, MySQL, ClickHouse and Kafka.",
@@ -310,6 +314,7 @@ export const projects: Project[] = [
     "category": "Full Stack · Mobility operations",
     "impact": "Live status · Battery insights · GPS tracking",
     "role": "Full-stack product development",
+    "myRole": "Full stack intern at EVeez: vehicle status and battery views, chassis-number validation, image uploads and admin dashboards.",
     "status": "Professional product work",
     "description": "An EV recovery application combining live vehicle monitoring, validation, battery insights, GPS telemetry and recovery operations.",
     "longDescription": "Built during a full-stack internship at Eveez, Recovery Tracker brought vehicle status and recovery progress into an operational dashboard. The work covered customer-facing and administrative interfaces, backend APIs, chassis validation, image uploads and third-party vehicle integrations.",
@@ -321,7 +326,7 @@ export const projects: Project[] = [
       "AWS S3",
       "Tailwind CSS"
     ],
-    "date": "Jan — Apr 2024",
+    "date": "Dec 2023 — Apr 2024",
     "caseStudy": {
       "problem": "Recovery teams need to validate a vehicle, understand its current status and battery condition, and follow its location and recovery progress.",
       "contribution": [
@@ -376,6 +381,7 @@ export const projects: Project[] = [
     githubLink: 'https://github.com/vishwanathkarka/school-management-system-frontend',
     tags: ['Next.js', 'Node.js', 'MongoDB', 'Stripe'],
     date: '2023',
+    myRole: 'Full-stack development with Next.js, Node.js and MongoDB.',
   },
 ]
 
